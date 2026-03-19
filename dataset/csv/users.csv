@@ -1,0 +1,5 @@
+uid,email,password,name,avatar
+user_1,alice@gmail.com,$2a$12$k1RP1Bnl4jtrTn/MjR2fJuqc8Bb06gFXFoFuDwMi/qKm1v9u7uTFa,Alice,https://picsum.photos/200?seed=1
+user_2,bob@gmail.com,$2a$12$jzRAgXQCX8HmAjg9CkgA9enDJ3zlKAvG5TegN3xtJDWTyLkWNOIk2,Bob,
+user_3,charlie@gmail.com,$2a$12$JB/8fl/benZnlQOqMitfP.KQEvA6ase5rdLTNcK1sFdjT8S8UcbJC,Charlie,https://picsum.photos/200?seed=3
+user_4,david@gmail.com,$2a$12$o3Yn456.VcsCnjaQd3H8cufpqjQUdEHpVAMr88ED/H8AEoeLjui4u,David,

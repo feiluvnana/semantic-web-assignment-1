@@ -1,0 +1,72 @@
+{
+    "users": [
+        {
+            "uid": "user_1",
+            "email": "alice@gmail.com",
+            "password": "$2a$12$k1RP1Bnl4jtrTn/MjR2fJuqc8Bb06gFXFoFuDwMi/qKm1v9u7uTFa",
+            "name": "Alice",
+            "avatar": "https://picsum.photos/200?seed=1"
+        },
+        {
+            "uid": "user_2",
+            "email": "bob@gmail.com",
+            "password": "$2a$12$jzRAgXQCX8HmAjg9CkgA9enDJ3zlKAvG5TegN3xtJDWTyLkWNOIk2",
+            "name": "Bob",
+            "avatar": null
+        },
+        {
+            "uid": "user_3",
+            "email": "charlie@gmail.com",
+            "password": "$2a$12$JB/8fl/benZnlQOqMitfP.KQEvA6ase5rdLTNcK1sFdjT8S8UcbJC",
+            "name": "Charlie",
+            "avatar": "https://picsum.photos/200?seed=3"
+        },
+        {
+            "uid": "user_4",
+            "email": "david@gmail.com",
+            "password": "$2a$12$o3Yn456.VcsCnjaQd3H8cufpqjQUdEHpVAMr88ED/H8AEoeLjui4u",
+            "name": "David",
+            "avatar": null
+        }
+    ],
+    "posts": [
+        {
+            "pid": "post_1",
+            "title": "First Day on Campus",
+            "content": "This campus looks amazing!",
+            "uid": "user_1"
+        },
+        {
+            "pid": "post_2",
+            "title": "Database Tips",
+            "content": "Always use Foreign Keys for integrity.",
+            "uid": "user_1"
+        },
+        {
+            "pid": "post_3",
+            "title": "AI is the future",
+            "content": "AI is the future",
+            "uid": "user_4"
+        }
+    ],
+    "comments": [
+        {
+            "cid": "comment_1",
+            "content": "Welcome to the club!",
+            "uid": "user_2",
+            "pid": "post_1"
+        },
+        {
+            "cid": "comment_2",
+            "content": "Totally agree on the FKs.",
+            "uid": "user_3",
+            "pid": "post_2"
+        },
+        {
+            "cid": "comment_3",
+            "content": "I agree",
+            "uid": "user_1",
+            "pid": "post_3"
+        }
+    ]
+}

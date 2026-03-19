@@ -1,0 +1,77 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix ex: <http://example.org/vocabulary/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix u: <http://example.org/user/> .
+@prefix p: <http://example.org/post/> .
+@prefix c: <http://example.org/comment/> .
+
+<#UserMapping>
+    rr:logicalTable [ rr:tableName "\"users\"" ]; 
+    rr:subjectMap [
+        rr:template "http://example.org/user/{\"uid\"}";
+        rr:class ex:User;
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:name;
+        rr:objectMap [ rr:column "\"name\"" ];
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:email;
+        rr:objectMap [ rr:column "\"email\"" ];
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:password;
+        rr:objectMap [ rr:column "\"password\"" ];
+    ].
+
+<#PostMapping>
+    rr:logicalTable [ rr:tableName "\"posts\"" ];
+    rr:subjectMap [
+        rr:template "http://example.org/post/{\"pid\"}";
+        rr:class ex:Post;
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:title;
+        rr:objectMap [ rr:column "\"title\"" ];
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:hasAuthor;
+        rr:objectMap [
+            rr:parentTriplesMap <#UserMapping>;
+            rr:joinCondition [
+                rr:child "\"uid\"";
+                rr:parent "\"uid\"";
+            ];
+        ];
+    ].
+
+<#CommentMapping>
+    rr:logicalTable [ rr:tableName "\"comments\"" ];
+    rr:subjectMap [
+        rr:template "http://example.org/comment/{\"cid\"}";
+        rr:class ex:Comment;
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:text;
+        rr:objectMap [ rr:column "\"content\"" ];
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:onPost;
+        rr:objectMap [
+            rr:parentTriplesMap <#PostMapping>;
+            rr:joinCondition [
+                rr:child "\"pid\"";
+                rr:parent "\"pid\"";
+            ];
+        ];
+    ];
+    rr:predicateObjectMap [
+        rr:predicate ex:commentedBy;
+        rr:objectMap [
+            rr:parentTriplesMap <#UserMapping>;
+            rr:joinCondition [
+                rr:child "\"uid\"";
+                rr:parent "\"uid\"";
+            ];
+        ];
+    ].

@@ -1,0 +1,111 @@
+<!--
+ *  ***** RDF Transform Prefix Addition *****
+ *
+ *  The RDF Transform Prefix Addition Dialog
+ *
+ *  Copyright 2025 Keven L. Ates
+ *
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ */
+-->
+<div class="dialog-frame" style="width:400px;">
+  <div class="dialog-header" bind="dialogHeader"></div>
+  <div class="grid-layout layout-full dialog-body" bind="dialogBody">
+    <div bind="message">
+      <!-- message -->
+    </div>
+    <table width="100%">
+      <tr>
+        <td bind="rdf_transform_prefix_prefix"></td>
+        <td style="padding-bottom:4px">
+          <input type="text" bind="prefix" size="4" />
+        </td>
+      </tr>
+      <tr>
+        <td bind="rdf_transform_prefix_namespace"></td>
+        <td style="padding-bottom:4px">
+            <input type="text" bind="namespace" size="32" />
+            <div class="rdf-transform-prefix-note">
+              <span bind="namespace_note">(no suggestion)</span>
+            </div>
+        </td>
+      </tr>
+    </table>
+    <div bind="vocab_import_table">
+      <fieldset class="rdf-transform-prefix-fieldset">
+        <legend><span bind="rdf_transform_prefix_voc"></span></legend>
+        <table>
+          <tr>
+            <td>
+              <input type="radio" value="prefix" name="vocab_fetch_method" checked="checked" />
+              <span bind="rdf_transform_prefix_only"></span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <input type="radio" value="url" name="vocab_fetch_method" />
+              <span bind="rdf_transform_prefix_fetch"></span>
+              <table class="rdf-transform-indented-table">
+                <tr>
+                  <td style="padding-bottom:4px">
+                      <input type="text" bind="url_location" size="48" />
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <input type="radio" bind="upload_file_radio" value="file" name="vocab_fetch_method" />
+              <span bind="rdf_transform_prefix_import"></span>
+              <form id="file-upload-form" bind="file_upload_form" enctype="multipart/form-data">
+                <table class="rdf-transform-indented-table" id="upload-file-table" bind="upload_file_table">
+                  <tr>
+                    <td bind="rdf_transform_prefix_file"></td>
+                    <td style="padding-bottom:4px">
+                      <input type="file" bind="file" disabled="disabled" class="upload_file_inputs" name="uploaded_file" /><br />
+                      <span bind="rdf_transform_prefix_note"></span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td bind="rdf_transform_prefix_format"></td>
+                    <td style="padding-bottom:4px">
+                      <select bind="file_type" disabled="disabled" name="file_format" class="upload_file_inputs">
+                        <option value="auto-detect" bind="rdf_transform_prefix_auto"></option>
+                        <option value="RDF/XML" bind="rdf_transform_prefix_rdfxml"></option>
+                        <option value="TTL" bind="rdf_transform_prefix_turtle"></option>
+                        <option value="N3" bind="rdf_transform_prefix_n3"></option>
+                        <option value="NTRIPLE" bind="rdf_transform_prefix_ntriple"></option>
+                        <option value="JSON-LD" bind="rdf_transform_prefix_jsonld"></option> <!-- default version is JSON-LD 1.1-->
+                        <option value="NQUADS" bind="rdf_transform_prefix_nquads"></option>
+                        <option value="RDF/JSON" bind="rdf_transform_prefix_rdfjson"></option>
+                        <option value="TRIG" bind="rdf_transform_prefix_trig"></option>
+                        <option value="TRIX" bind="rdf_transform_prefix_trix"></option>
+                        <option value="RDFTHRIFT" bind="rdf_transform_prefix_rdfthrift"></option>
+                      </select>
+                    </td>
+                  </tr>
+                </table>
+              </form>
+            </td>
+          </tr>
+        </table>
+      </fieldset>
+    </div><!-- vocab_import_table -->
+  </div> <!-- dialogBody -->
+  <div class="dialog-footer" bind="dialogFooter">
+    <button class="button" bind="buttonOK"></button>
+    <button class="button" bind="buttonCancel"></button>
+    <button class="button" id="button-vocab-import" bind="buttonVocabImport"></button>
+  </div>
+</div>

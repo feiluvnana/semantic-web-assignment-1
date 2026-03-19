@@ -1,0 +1,159 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1/"
+     xml:base="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:assignment-1="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#authoredBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#authoredBy">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#Post"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#User"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#commentedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#commentedBy">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#Comment"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#User"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#onPost -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#onPost">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#Comment"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#Post"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#Comment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#Comment"/>
+    
+
+
+    <!-- http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#Post -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#Post"/>
+    
+
+
+    <!-- http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#User -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#User"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#comment_fk -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#comment_fk">
+        <rdf:type rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#Comment"/>
+        <assignment-1:commentedBy rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#user_charlie"/>
+        <assignment-1:onPost rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#post_database_tips"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#comment_welcome -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#comment_welcome">
+        <rdf:type rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#Comment"/>
+        <assignment-1:commentedBy rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#user_bob"/>
+        <assignment-1:onPost rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#post_first_day"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#post_database_tips -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#post_database_tips">
+        <rdf:type rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#Post"/>
+        <assignment-1:authoredBy rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#user_alice"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#post_first_day -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#post_first_day">
+        <rdf:type rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#Post"/>
+        <assignment-1:authoredBy rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#user_alice"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#user_alice -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#user_alice">
+        <rdf:type rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#User"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#user_bob -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#user_bob">
+        <rdf:type rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#User"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#user_charlie -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#user_charlie">
+        <rdf:type rdf:resource="http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#User"/>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

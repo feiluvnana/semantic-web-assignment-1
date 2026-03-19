@@ -1,0 +1,5 @@
+cid,content,uid,pid
+ comment_1,Welcome to the club! ,user_2,post_1
+COMMENT_2,Totally agree on the FKs., user_3,POST_2
+comment-3,I agree,user_1,post_3
+comment_3,I agree ,USER_1,post-3
