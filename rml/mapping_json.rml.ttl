@@ -1,0 +1,87 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix rml: <http://semweb.mmlab.be/ns/rml#> .
+@prefix ql: <http://semweb.mmlab.be/ns/ql#> .
+@prefix ex: <http://example.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix schema: <http://schema.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@base <http://example.org/> .
+
+<#UserMapping> a rr:TriplesMap ;
+  rml:logicalSource [
+    rml:source "../dataset/json/dataset.json" ;
+    rml:referenceFormulation ql:JSONPath ;
+    rml:iterator "$.users[*]"
+  ] ;
+  rr:subjectMap [
+    rr:template "http://example.org/user/{uid}" ;
+    rr:class ex:User
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate foaf:name ;
+    rr:objectMap [ rml:reference "name" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate foaf:mbox ;
+    rr:objectMap [ rml:reference "email" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate ex:password ;
+    rr:objectMap [ rml:reference "password" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate foaf:depiction ;
+    rr:objectMap [ rml:reference "avatar" ]
+  ] .
+
+<#PostMapping> a rr:TriplesMap ;
+  rml:logicalSource [
+    rml:source "../dataset/json/dataset.json" ;
+    rml:referenceFormulation ql:JSONPath ;
+    rml:iterator "$.posts[*]"
+  ] ;
+  rr:subjectMap [
+    rr:template "http://example.org/post/{pid}" ;
+    rr:class ex:Post
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate schema:headline ;
+    rr:objectMap [ rml:reference "title" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate schema:text ;
+    rr:objectMap [ rml:reference "content" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate ex:author ;
+    rr:objectMap [ 
+      rr:template "http://example.org/user/{uid}"
+    ] 
+  ] .
+
+<#CommentMapping> a rr:TriplesMap ;
+  rml:logicalSource [
+    rml:source "../dataset/json/dataset.json" ;
+    rml:referenceFormulation ql:JSONPath ;
+    rml:iterator "$.comments[*]"
+  ] ;
+  rr:subjectMap [
+    rr:template "http://example.org/comment/{cid}" ;
+    rr:class ex:Comment
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate schema:text ;
+    rr:objectMap [ rml:reference "content" ]
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate ex:author ;
+    rr:objectMap [ 
+      rr:template "http://example.org/user/{uid}"
+    ] 
+  ] ;
+  rr:predicateObjectMap [
+    rr:predicate ex:replyTo ;
+    rr:objectMap [ 
+      rr:template "http://example.org/post/{pid}"
+    ] 
+  ] .

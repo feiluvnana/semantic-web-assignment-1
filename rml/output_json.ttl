@@ -1,0 +1,57 @@
+@prefix ex: <http://example.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix schema: <http://schema.org/> .
+
+<http://example.org/comment/comment_1> a ex:Comment;
+  ex:author <http://example.org/user/user_2>;
+  ex:replyTo <http://example.org/post/post_1>;
+  schema:text "Welcome to the club!" .
+
+<http://example.org/comment/comment_2> a ex:Comment;
+  ex:author <http://example.org/user/user_3>;
+  ex:replyTo <http://example.org/post/post_2>;
+  schema:text "Totally agree on the FKs." .
+
+<http://example.org/comment/comment_3> a ex:Comment;
+  ex:author <http://example.org/user/user_1>;
+  ex:replyTo <http://example.org/post/post_3>;
+  schema:text "I agree" .
+
+<http://example.org/post/post_1> a ex:Post;
+  ex:author <http://example.org/user/user_1>;
+  schema:headline "First Day on Campus";
+  schema:text "This campus looks amazing!" .
+
+<http://example.org/post/post_2> a ex:Post;
+  ex:author <http://example.org/user/user_1>;
+  schema:headline "Database Tips";
+  schema:text "Always use Foreign Keys for integrity." .
+
+<http://example.org/post/post_3> a ex:Post;
+  ex:author <http://example.org/user/user_4>;
+  schema:headline "AI is the future";
+  schema:text "AI is the future" .
+
+<http://example.org/user/user_1> a ex:User;
+  ex:password "$2a$12$k1RP1Bnl4jtrTn/MjR2fJuqc8Bb06gFXFoFuDwMi/qKm1v9u7uTFa";
+  foaf:depiction "https://picsum.photos/200?seed=1";
+  foaf:mbox "alice@gmail.com";
+  foaf:name "Alice" .
+
+<http://example.org/user/user_2> a ex:User;
+  ex:password "$2a$12$jzRAgXQCX8HmAjg9CkgA9enDJ3zlKAvG5TegN3xtJDWTyLkWNOIk2";
+  foaf:mbox "bob@gmail.com";
+  foaf:name "Bob" .
+
+<http://example.org/user/user_3> a ex:User;
+  ex:password "$2a$12$JB/8fl/benZnlQOqMitfP.KQEvA6ase5rdLTNcK1sFdjT8S8UcbJC";
+  foaf:depiction "https://picsum.photos/200?seed=3";
+  foaf:mbox "charlie@gmail.com";
+  foaf:name "Charlie" .
+
+<http://example.org/user/user_4> a ex:User;
+  ex:password "$2a$12$o3Yn456.VcsCnjaQd3H8cufpqjQUdEHpVAMr88ED/H8AEoeLjui4u";
+  foaf:mbox "david@gmail.com";
+  foaf:name "David" .
