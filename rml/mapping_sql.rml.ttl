@@ -2,6 +2,7 @@
 @prefix rml: <http://semweb.mmlab.be/ns/rml#> .
 @prefix ql: <http://semweb.mmlab.be/ns/ql#> .
 @prefix ex: <http://example.org/> .
+@prefix asm: <http://www.semanticweb.org/admin/ontologies/2026/2/assignment-1#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix schema: <http://schema.org/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -22,7 +23,7 @@
   ] ;
   rr:subjectMap [
     rr:template "http://example.org/user/{uid}" ;
-    rr:class ex:User
+    rr:class asm:User
   ] ;
   rr:predicateObjectMap [
     rr:predicate foaf:name ;
@@ -49,7 +50,7 @@
   ] ;
   rr:subjectMap [
     rr:template "http://example.org/post/{pid}" ;
-    rr:class ex:Post
+    rr:class asm:Post
   ] ;
   rr:predicateObjectMap [
     rr:predicate schema:headline ;
@@ -60,7 +61,7 @@
     rr:objectMap [ rml:reference "content" ]
   ] ;
   rr:predicateObjectMap [
-    rr:predicate ex:author ;
+    rr:predicate asm:authoredBy ;
     rr:objectMap [ 
       rr:template "http://example.org/user/{uid}"
     ] 
@@ -74,20 +75,20 @@
   ] ;
   rr:subjectMap [
     rr:template "http://example.org/comment/{cid}" ;
-    rr:class ex:Comment
+    rr:class asm:Comment
   ] ;
   rr:predicateObjectMap [
     rr:predicate schema:text ;
     rr:objectMap [ rml:reference "content" ]
   ] ;
   rr:predicateObjectMap [
-    rr:predicate ex:author ;
+    rr:predicate asm:commentedBy ;
     rr:objectMap [ 
       rr:template "http://example.org/user/{uid}"
     ] 
   ] ;
   rr:predicateObjectMap [
-    rr:predicate ex:replyTo ;
+    rr:predicate asm:onPost ;
     rr:objectMap [ 
       rr:template "http://example.org/post/{pid}"
     ] 
